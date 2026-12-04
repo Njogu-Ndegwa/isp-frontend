@@ -558,9 +558,21 @@
     function goToStep(num) {
         hideAllSteps();
         if (num === 1) $('deviceStep1').classList.remove('hidden');
-        else if (num === 2) $('deviceStep2').classList.remove('hidden');
+        else if (num === 2) { $('deviceStep2').classList.remove('hidden'); prefillPaidPlanCode(); }
         else if (num === 3) $('deviceStep3').classList.remove('hidden');
         updateStepDots(num);
+    }
+
+    // A customer who already bought a multi-device plan on this phone can put
+    // the TV on that plan: the code of the purchase goes in the voucher box.
+    function prefillPaidPlanCode() {
+        const input = $('deviceVoucherInput');
+        if (!input || input.value.trim()) return;
+        if (typeof loadSavedAccessCode !== 'function') return;
+        const saved = loadSavedAccessCode();
+        if (saved && saved.code && (!saved.max_devices || saved.max_devices > 1)) {
+            input.value = String(saved.code);
+        }
     }
 
     function updateStepDots(activeStep) {
