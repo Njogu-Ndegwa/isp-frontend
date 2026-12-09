@@ -1718,7 +1718,15 @@ function applyPortalSettings(settings) {
     applyFeatureFlags(settings);
     applyBranding(settings);
     applyLanguage(settings.portal_language || 'en');
+    applyPlansPerRow(settings.plans_per_row);
     refreshSupportLinks(); // reseller's number into every call CTA
+}
+
+// Per-reseller packages per row on phones. Only 3 changes anything: the
+// default grid is already 2 on phones (3 on tablets, 4 on desktop).
+function applyPlansPerRow(perRow) {
+    const grid = document.getElementById('plansGrid');
+    if (grid) grid.classList.toggle('plans-grid--3', perRow === 3);
 }
 
 // ========================================
