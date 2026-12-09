@@ -420,6 +420,31 @@ body {
     margin-bottom: var(--spacing-lg);
 }
 
+/* Reseller option: 3 packages per row on phones (portal_settings.plans_per_row = 3).
+   Tablet/desktop breakpoints already show 3-4, so this only touches phones. */
+@media (max-width: 639px) {
+    .plans-grid.plans-grid--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+    .plans-grid--3 .plan-card {
+        padding: 0.75rem 0.35rem;
+        min-height: 130px;
+        border-width: 2px;
+    }
+    .plans-grid--3 .plan-duration {
+        font-size: 1rem;
+    }
+    .plans-grid--3 .plan-price {
+        font-size: 1.3rem;
+    }
+    .plans-grid--3 .plan-speed,
+    .plans-grid--3 .plan-devices {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.4rem;
+    }
+}
+
 /* Skeleton Loading Cards */
 .skeleton-card {
     background: var(--background-card);
